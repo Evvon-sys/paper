@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>頑啤影像永續白皮書｜專案進度整合報告</title>
+<style>
+  :root {
+    --orange: #E8532A;
+    --orange-light: #FBE8E2;
+    --orange-pale: #FEF5F1;
+    --orange-dark: #B83E1C;
+    --yellow: #F9A500;
+    --yellow-light: #FEF3DC;
+    --green: #2A8C4A;
+    --green-light: #E6F4EA;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --gray: #595959;
+    --gray-mid: #888;
+    --gray-light: #f7f7f7;
+    --border: #e0e0e0;
+    --border-mid: #ccc;
+    --text: #2a2a2a;
+    --bg: #fafafa;
+    --red: #C4503D;
+    --red-light: #FBE8E2;
+    --purple: #6B4EAD;
+    --purple-light: #EFEAF7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; font-size: 15px; }
+
+  /* ===== Layout ===== */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Hero ===== */
+  .hero { background: linear-gradient(135deg, #2a2a2a 0%, #4a3328 100%); color: white; padding: 56px 0 48px; }
+  .hero-brand { font-size: 12px; letter-spacing: 4px; opacity: 0.8; margin-bottom: 16px; }
+  .hero h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .hero-sub { font-size: 17px; opacity: 0.85; margin-bottom: 32px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; opacity: 0.75; }
+  .hero-meta span { padding: 6px 14px; background: rgba(255,255,255,0.1); border-radius: 16px; }
+
+  /* ===== Stats Grid ===== */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 20px; }
+  .stat-num { font-size: 36px; font-weight: 700; color: var(--orange); margin-bottom: 4px; line-height: 1; }
+  .stat-label { font-size: 12px; opacity: 0.85; letter-spacing: 1px; }
+
+  /* ===== Nav ===== */
+  .nav { background: white; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .nav-inner { display: flex; gap: 4px; overflow-x: auto; padding: 12px 24px; max-width: 1280px; margin: 0 auto; }
+  .nav a { display: inline-block; padding: 8px 14px; font-size: 13px; color: var(--gray); text-decoration: none; border-radius: 6px; white-space: nowrap; transition: all 0.15s; }
+  .nav a:hover { background: var(--orange-pale); color: var(--orange); }
+
+  /* ===== Section ===== */
+  section.block { padding: 56px 0; border-bottom: 1px solid var(--border); background: white; }
+  section.block.alt { background: var(--gray-light); }
+  .section-num { font-size: 12px; color: var(--orange); letter-spacing: 4px; font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 28px; color: var(--text); font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+  .section-lead { font-size: 16px; color: var(--gray); margin-bottom: 36px; max-width: 800px; }
+  h3 { font-size: 19px; color: var(--text); font-weight: 700; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--orange-light); }
+  h4 { font-size: 15px; color: var(--orange); font-weight: 700; margin: 20px 0 10px; }
+  p { margin-bottom: 12px; }
+  strong { color: var(--text); font-weight: 700; }
+  em { color: var(--orange); font-style: normal; font-weight: 700; }
+
+  /* ===== Cards ===== */
+  .card-grid { display: grid; gap: 16px; }
+  .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; transition: all 0.15s; }
+  .card:hover { border-color: var(--orange); box-shadow: 0 4px 12px rgba(232,83,42,0.08); }
+  .card-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .card-meta { font-size: 12px; color: var(--gray-mid); margin-bottom: 12px; }
+  .card-body { font-size: 14px; color: var(--gray); line-height: 1.65; }
+  .card-link { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--orange); text-decoration: none; font-weight: 700; }
+  .card-link:hover { text-decoration: underline; }
+
+  /* ===== Status badges ===== */
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; letter-spacing: 0.5px; }
+  .badge-done { background: var(--green-light); color: var(--green); }
+  .badge-progress { background: var(--yellow-light); color: #8a6d00; }
+  .badge-pending { background: var(--gray-light); color: var(--gray); }
+  .badge-blocked { background: var(--red-light); color: var(--red); }
+  .badge-decided { background: var(--orange-light); color: var(--orange); }
+
+  /* ===== Decision boxes ===== */
+  .decision { background: var(--orange-pale); border-left: 5px solid var(--orange); border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 16px 0; }
+  .decision-title { font-size: 13px; font-weight: 700; color: var(--orange); letter-spacing: 1px; margin-bottom: 6px; }
+  .decision-content { font-size: 15px; color: var(--text); }
+  .decision-meta { font-size: 12px; color: var(--gray-mid); margin-top: 8px; }
+
+  /* ===== Quote ===== */
+  .quote { background: var(--gray-light); border-left: 4px solid var(--gray-mid); padding: 14px 20px; margin: 14px 0; font-size: 14px; color: var(--gray); font-style: italic; }
+  .quote-author { display: block; margin-top: 6px; font-size: 12px; color: var(--gray-mid); font-style: normal; }
+
+  /* ===== Tables ===== */
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 14px; background: white; border-radius: 8px; overflow: hidden; }
+  thead th { background: var(--orange); color: white; padding: 12px 14px; text-align: left; font-size: 13px; font-weight: 600; }
+  tbody td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(odd) td { background: #fcfcfc; }
+  tbody tr:hover td { background: var(--orange-pale); }
+  table.compact tbody td { padding: 8px 12px; font-size: 13px; }
+
+  /* ===== Question list ===== */
+  .question-item { background: white; border: 1px solid var(--border); border-left: 4px solid var(--purple); border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 12px 0; }
+  .question-item.urgent { border-left-color: var(--red); }
+  .question-item.strategic { border-left-color: var(--orange); }
+  .question-q { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .question-context { font-size: 13px; color: var(--gray); margin-bottom: 8px; }
+  .question-options { font-size: 13px; color: var(--gray); }
+  .question-options strong { color: var(--text); }
+
+  /* ===== Progress bar ===== */
+  .progress-bar { height: 8px; background: var(--gray-light); border-radius: 4px; overflow: hidden; margin: 6px 0; }
+  .progress-fill { height: 100%; background: var(--orange); transition: width 0.3s; }
+
+  /* ===== Chapter cards ===== */
+  .chapter-list { display: flex; flex-direction: column; gap: 14px; }
+  .chapter { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; }
+  .chapter-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 16px; }
+  .chapter-title { font-size: 17px; font-weight: 700; color: var(--text); }
+  .chapter-num { font-size: 11px; color: var(--orange); letter-spacing: 2px; font-weight: 700; margin-bottom: 4px; }
+  .chapter-meta { font-size: 12px; color: var(--gray-mid); display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .chapter-content { font-size: 14px; color: var(--gray); margin: 12px 0; }
+  .chapter-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; background: var(--gray-light); border-radius: 4px; color: var(--gray); }
+  .tag.hot { background: var(--orange-light); color: var(--orange); }
+
+  /* ===== Action items ===== */
+  .action-section { background: white; border-radius: 10px; padding: 20px 24px; border: 1px solid var(--border); margin: 12px 0; }
+  .action-list { list-style: none; padding: 0; }
+  .action-list li { padding: 10px 0 10px 28px; position: relative; font-size: 14px; border-bottom: 1px dashed var(--border); }
+  .action-list li:last-child { border-bottom: none; }
+  .action-list li::before { content: "□"; position: absolute; left: 0; top: 10px; color: var(--orange); font-weight: 700; }
+  .action-list li.done::before { content: "✓"; }
+  .action-list li.done { color: var(--gray-mid); text-decoration: line-through; }
+
+  /* ===== Highlight ===== */
+  .highlight-box { background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%); color: white; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+  .highlight-box h3 { color: white; border: none; padding: 0; margin-bottom: 12px; }
+  .highlight-quote { font-size: 22px; font-weight: 700; line-height: 1.4; margin: 12px 0; }
+  .highlight-meta { font-size: 13px; opacity: 0.85; }
+
+  /* ===== Footer ===== */
+  footer { background: #2a2a2a; color: rgba(255,255,255,0.7); padding: 40px 24px; text-align: center; font-size: 13px; }
+  footer strong { color: white; }
+
+  /* ===== Helpers ===== */
+  .text-center { text-align: center; }
+  .mt-large { margin-top: 32px; }
+  .mb-large { margin-bottom: 32px; }
+  .small { font-size: 12px; color: var(--gray-mid); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .stats, .card-grid.cols-3, .card-grid.cols-4, .card-grid.cols-2 { grid-template-columns: 1fr; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
+    .nav-inner { padding: 10px 16px; }
+    .container { padding: 0 16px; }
+  }
+
+  @media print {
+    .nav { display: none; }
+    .hero { background: var(--orange) !important; -webkit-print-color-adjust: exact; }
+    section.block { padding: 30px 0; break-inside: avoid; }
+    .card, .chapter { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-brand">GUNG HO CULTURE × 頑啤影像 ONE BEER SHOT</div>
+    <h1>頑啤影像永續白皮書</h1>
+    <h1 style="font-size: 24px; opacity: 0.85; margin-top: -4px;">專案進度整合報告</h1>
+    <p class="hero-sub">截至 2026-04-26｜整合本次討論串的所有產出、決策、待議問題與下一步行動</p>
+    <div class="hero-meta">
+      <span>📍 主軸：B 線為主（建立影視業 ESG 基礎設施）</span>
+      <span>📐 標準依據：ISO 14067 服務類三階段</span>
+      <span>🎯 預計完稿：2026-06 中旬</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">14</div>
+        <div class="stat-label">已產出檔案</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3 / 7</div>
+        <div class="stat-label">章節已動筆</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">9</div>
+        <div class="stat-label">待客戶確認項</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">B 線</div>
+        <div class="stat-label">策略選擇</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#decisions">① 重大決策</a>
+    <a href="#brand">② 品牌定位</a>
+    <a href="#structure">③ 白皮書架構</a>
+    <a href="#files">④ 已產出檔案</a>
+    <a href="#questions">⑤ 待討論問題</a>
+    <a href="#actions">⑥ 下一步行動</a>
+    <a href="#knowledge">⑦ 知識庫附錄</a>
+  </div>
+</nav>
+
+<!-- ============ SECTION 1: 重大決策 ============ -->
+<section class="block" id="decisions">
+  <div class="container">
+    <div class="section-num">SECTION 01</div>
+    <h2>重大決策與洞察</h2>
+    <p class="section-lead">本次討論串中已敲定的關鍵選擇，與這些選擇背後的判斷邏輯。這些是後續所有章節撰寫的論述基底。</p>
+
+    <h3>1.1 ｜ 雙線定位：以 B 線為主</h3>
+
+    <div class="decision">
+      <div class="decision-title">已敲定 ✓</div>
+      <div class="decision-content">
+        白皮書的主軸是 <strong>B 線：頑啤是建立影視業 ESG 基礎設施的人</strong>，<strong>A 線（自己實踐）作為佐證</strong>。
+      </div>
+      <div class="decision-meta">敲定時間：2026-04 討論早期｜決策邏輯：頑啤六年累積的內部 SOP 已足以撐起「規則建立者」論述，但要含蓄處理</div>
+    </div>
+
+    <p>論述金字塔結構：</p>
+    <table class="compact">
+      <thead><tr><th style="width:18%">層級</th><th>內容</th></tr></thead>
+      <tbody>
+        <tr><td><strong>頂層（隱含）</strong></td><td>頑啤是建立影視業 ESG 基礎設施的人</td></tr>
+        <tr><td><strong>中層</strong></td><td>三大基礎設施布局：CarbonLens 工具 / 綠領人才 / 產業數據庫與協會</td></tr>
+        <tr><td><strong>底層</strong></td><td>頑啤的內部實踐與治理框架（A 線素材作為證據）</td></tr>
+        <tr><td><strong>基底</strong></td><td>頑啤是誰：六年發展、創辦人雙人組、藝術魂變制度</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 ｜ ISO 14067 服務類三階段（取代原本的五階段）</h3>
+
+    <div class="decision">
+      <div class="decision-title">方法論修正 ✓</div>
+      <div class="decision-content">
+        放棄原本的商品五階段（原料 / 製造 / 配銷 / 使用 / 廢棄），改用 <strong>ISO 14067 服務類三階段：原料取得 → 服務 → 廢棄處理</strong>。
+      </div>
+      <div class="decision-meta">依據：台灣環境部產品碳足跡 PCR 標準格式（CFP-PCR 25-014 線上多媒體服務、25-015 場館服務皆為三階段）</div>
+    </div>
+
+    <p>關鍵差異與處理方式：</p>
+    <ul style="padding-left: 20px; color: var(--gray); margin: 12px 0;">
+      <li><strong>少了「製造階段」</strong>：服務沒有實體製造</li>
+      <li><strong>少了「使用階段」</strong>：服務本身就是被使用的對象</li>
+      <li><strong>「使用階段」素材分流到事件鏈</strong>：PRP 院長故事、廠商驕傲點、政府計畫書這些屬於 Outcome／Impact，移到第 5/6 章影響力章節 ── 比留在生命週期表更有力</li>
+    </ul>
+
+    <h3>1.3 ｜ 治理章節暫不提公開授權</h3>
+
+    <div class="decision">
+      <div class="decision-title">含蓄處理 ✓</div>
+      <div class="decision-content">
+        第 4 章六大治理模組「<strong>暫不提公開授權</strong>」，等未來綠色影視協會成立後才說明。
+      </div>
+      <div class="decision-meta">理由：避免 B 線「規則建立者」姿態太早暴露引起同業反感；治理 SOP 先寫成「我們把流程整理好了」，把規則建立的話語權留在隱含層</div>
+    </div>
+
+    <h3>1.4 ｜ 修正了另一個 AI 提的三個結構問題 + 雙線風險</h3>
+
+    <table class="compact">
+      <thead><tr><th>問題</th><th>修正方式</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>① 機制缺口</strong>（協會、標準、學校合作從第 1 年沒有前置）</td>
+          <td>第 5 章路線圖三明寫「第 1-2 年接洽公協會 + 累積意向書」「第 3-4 年章程草案」「第 5 年才成立」</td>
+        </tr>
+        <tr>
+          <td><strong>② CarbonLens 單點失敗風險</strong>（13.2 + 13.3 都靠它）</td>
+          <td>第 5 章路線圖二「人才培育」獨立於工具；第 6 章 SDG 13.3 第 1 年成果改為「碳管理基礎知識」（不依賴工具）</td>
+        </tr>
+        <tr>
+          <td><strong>③ 追蹤機制未實裝</strong></td>
+          <td>每條路線、每個 SDG 加「追蹤機制」段落；第 7 章獨立成「影響力風險管理」章節</td>
+        </tr>
+        <tr>
+          <td><strong>④ 雙線定位 vs 組織規模</strong>（我加的）</td>
+          <td>第 5 章章末明確「先後順序聲明」：第 1-2 年路線一二、第 3-5 年路線一三並重、第 5-10 年路線三為主</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>1.5 ｜ 影視業 PCR 國內外現況的關鍵發現</h3>
+
+    <div class="card-grid cols-3 mt-large">
+      <div class="card">
+        <div class="card-title">🇹🇼 台灣現況</div>
+        <div class="card-body">
+          沒有「影片拍攝服務」PCR。最相關：CFP-PCR 25-014 線上多媒體服務、25-015 場館服務（都是服務三階段）。
+          <br><br>
+          <strong>Dentsu 電通 + 衛星電視同業公會</strong>於 2026 取得全球第一張《電視廣告投放碳足跡證書》──但這是「下游／播放端」，<em>製作端仍是空白</em>。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌍 國際現況</div>
+        <div class="card-body">
+          沒有正式 PCR。事實標準工具三大：
+          <br>•&nbsp;Albert（BAFTA, UK）── BBC/ITV 強制
+          <br>•&nbsp;Carbon'Clap（Ecoprod, FR）── CNC 補助案 2024 起強制
+          <br>•&nbsp;PEAR（SPA, US）── Netflix/Disney/Warner 等
+          <br><br>
+          相關標準：BS 8909（英國影視業）、ISO 20121（活動）、ISO 14067（含服務）。
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ 對頑啤的策略</div>
+        <div class="card-body">
+          <strong>白皮書短期</strong>：聲明「我們對接國內外既有標準」建立可信度
+          <br>
+          <strong>中期</strong>：明說「製作端 PCR 是空白，我們在建第一版」── B 線最強話語權
+          <br>
+          <strong>長期</strong>：向環境部申請新訂「影視製作服務 PCR」（對標法國模式）
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 2: 品牌定位 ============ -->
+<section class="block alt" id="brand">
+  <div class="container">
+    <div class="section-num">SECTION 02</div>
+    <h2>品牌定位與主張</h2>
+    <p class="section-lead">本次最深度的品牌價值整合 ── 由 GH 提供七大面向，加上顧問深化的時間軸關係、對標銳利化、品牌主張取捨建議。</p>
+
+    <h3>2.1 ｜ 七大品牌價值面向（GH 整合）</h3>
+
+    <table>
+      <thead><tr><th style="width:6%">#</th><th style="width:30%">面向</th><th>核心訊息</th></tr></thead>
+      <tbody>
+        <tr><td>①</td><td><strong>產業 ESG 基礎設施建立者</strong></td><td>不只是接 ESG 案，是替產業建立可衡量、可複製的永續方法</td></tr>
+        <tr><td>②</td><td><strong>影像轉譯能力</strong></td><td>把企業說不清楚的永續價值，轉成有畫面、有情緒、有證據的影像敘事</td></tr>
+        <tr><td>③</td><td><strong>ESG 從題材變方法</strong></td><td>永續進入製作流程本身，不只是影片內容</td></tr>
+        <tr><td>④</td><td><strong>藝術魂 + 制度精神</strong></td><td>從創作欲長出規則，不是天生站在道德高地</td></tr>
+        <tr><td>⑤</td><td><strong>三重效益商業翻譯</strong></td><td>永續不是成本，是效率、信任、商業加分</td></tr>
+        <tr><td>⑥</td><td><strong>共同學習節點</strong></td><td>不只服務客戶，帶著工班、同業、學校一起學</td></tr>
+        <tr><td>⑦</td><td><strong>讓影視產業重新被尊重</strong></td><td>品牌最深層的情緒動機 ── 產業不該被低估、被壓價</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.2 ｜ 三層精簡度的品牌主張</h3>
+
+    <div class="card-grid cols-3 mt-large">
+      <div class="card">
+        <div class="card-title">📜 長版（白皮書使命段落）</div>
+        <div class="card-body" style="font-size: 13px; line-height: 1.7;">
+          頑啤影像是一家把影像製作變成永續實踐的影像公司；他們不只拍出 ESG 的故事，更把劇組現場、製作流程、碳排數據、人才培育與產業標準，整理成影視業可以共同前進的永續方法。
+        </div>
+      </div>
+      <div class="card" style="border-color: var(--orange);">
+        <div class="card-title">📌 中版（封面副標）</div>
+        <div class="card-body" style="font-size: 14px;">
+          <strong>不只是拍 ESG 影片，<br>而是讓影像製作本身就符合 ESG。</strong>
+          <br><br>
+          <span class="small">（從原版「建立符合 ESG 的影像製作方法」軟化 ── 把「建立」改為「讓...就符合」，避免規則制定者姿態）</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ 短版（slogan / 海報）</div>
+        <div class="card-body">
+          <strong>讓每一場拍攝，<br>都成為永續實踐。</strong>
+          <br><br>
+          <span class="small">（從原版「重建影視產業的永續規則」修正 ── 「重建」暗示產業壞掉、會引同業反感；「每一場拍攝」呼應劇組基因）</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>2.3 ｜ 品牌價值的時間軸關係（顧問深化）</h3>
+
+    <p style="margin: 12px 0;">「<strong>影像轉譯</strong>」與「<strong>規則建立</strong>」不是並列，而是時間軸上的演化：</p>
+    <div class="quote" style="background: white; border-left-color: var(--orange);">
+      <strong style="color: var(--orange);">轉譯</strong> 是頑啤現在的商業核心 ── 養活公司、累積案例、培養信任<br>
+      <span style="color: var(--orange); font-size: 18px;">↓</span><br>
+      <strong style="color: var(--orange);">規則建立</strong> 是頑啤未來的產業使命 ── 把累積的案例變成可複製的方法
+    </div>
+    <p>白皮書要寫成一條成長路徑，不是兩個並行業務線。</p>
+
+    <h3>2.4 ｜ 跟競爭對手的對標（顧問補強）</h3>
+
+    <table class="compact">
+      <thead><tr><th>對標對象</th><th>別人不是什麼</th><th>頑啤是什麼</th></tr></thead>
+      <tbody>
+        <tr><td>一般影像公司</td><td>賣題材，但不改變製作流程</td><td>賣題材＋改變流程</td></tr>
+        <tr><td>永續顧問公司</td><td>會教方法，但不會拍片</td><td>教方法＋會拍片＋自己實踐</td></tr>
+        <tr><td>CarbonLens 同類工具</td><td>是工具</td><td>是工具＋實踐＋社群</td></tr>
+        <tr><td>大型製作公司</td><td>有規模，但流程沒治理</td><td>規模有限，但流程被治理</td></tr>
+        <tr><td>電通（廣告投放）</td><td>做下游（觀看碳排）</td><td>做上游（製作碳排）</td></tr>
+      </tbody>
+    </table>
+    <p class="small">這張表建議放在白皮書第 1 章「影視業三大痛點」結尾，作為頑啤定位的最強錨定。</p>
+
+    <div class="highlight-box">
+      <h3>頑啤的最深層情緒鉤子</h3>
+      <p class="highlight-quote">「我們魂還是想做藝術啦，到現在還是。」</p>
+      <p class="highlight-meta">── 小杰，第一次顧問會議</p>
+      <p style="margin-top: 12px; opacity: 0.95;">這句話如果丟了，頑啤就跟其他 ESG 顧問公司沒差別了。<strong>藝術魂 + 制度精神</strong>是頑啤稀缺的雙重身份。</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 3: 白皮書架構 ============ -->
+<section class="block" id="structure">
+  <div class="container">
+    <div class="section-num">SECTION 03</div>
+    <h2>白皮書整本架構（B 線重心版 v0.1）</h2>
+    <p class="section-lead">七章＋附錄。每章標明素材完整度、是否能獨力寫、待客戶補資料項目。</p>
+
+    <h3 style="margin-top: 0;">建議標題</h3>
+    <div class="decision">
+      <div class="decision-content" style="text-align:center; font-size: 18px;">
+        《<strong>從劇組到產業：頑啤影像的影視業 ESG 路線圖 2026-2036</strong>》
+        <br>
+        <span style="font-size: 14px; color: var(--gray); margin-top: 6px; display: inline-block;">副標：「我做 ESG 的影片，不只是拍 ESG 影片」</span>
+      </div>
+    </div>
+
+    <h3>七章一覽</h3>
+
+    <div class="chapter-list">
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 01</div>
+            <div class="chapter-title">影視業正面臨的三個沉默痛點</div>
+          </div>
+          <span class="badge badge-progress">素材完整 90%</span>
+        </div>
+        <div class="chapter-content">
+          不從頑啤故事開場，從產業問題開場。三大痛點：① 缺 ESG 系數可參照（小杰原話「我們該沒有的都沒有」）② 客戶要求 ESG 揭露時影視業沒文件 ③ 技藝斷層、產業形象低落。<br>
+          <strong>章末錨定句</strong>：「我們不是在拍 ESG 影片，我們是在做符合 ESG 的影片 ── 並且把這套做法整理成可被同業參考的範本。」
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 3-4 頁</span>
+          <span>👤 顧問可獨力寫</span>
+          <span>⏱️ 立即可動筆</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 02</div>
+            <div class="chapter-title">從技術工作者到產業方法建立者：頑啤影像的六年轉型</div>
+          </div>
+          <span class="badge badge-decided">v0.1 已寫</span>
+        </div>
+        <div class="chapter-content">
+          八階段時間軸：影像工作者時期 → 0.5 團隊建立 → 創立頑啤 → 商業接案 → ESG 初次接觸 → ESG 探索 → ESG 聚焦 → 差異化建立 → 現階段挑戰 → 未來十年願景。<br>
+          <strong>含 GH 五點修正</strong>：0.5 團隊建立期、品牌化開始、無意識 vs 有意識的 ESG 接觸、有趣＋有市場＋有利可圖、現階段挑戰要尖銳。
+        </div>
+        <div class="chapter-tags">
+          <span class="tag hot">原話素材豐富</span>
+          <span class="tag">逐字稿來源</span>
+          <span class="tag">時間軸視覺</span>
+        </div>
+        <div class="chapter-meta" style="margin-top: 10px;">
+          <span>📄 預估 5-6 頁</span>
+          <span>👤 顧問可獨力寫</span>
+          <span><a href="computer://D:\頑啤影視永續白皮書\白皮書第2章_v0.1草稿.md" style="color: var(--orange);">查看 v0.1 草稿 →</a></span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 03</div>
+            <div class="chapter-title">頑啤的內部實踐：拍攝服務生命週期的三重效益</div>
+          </div>
+          <span class="badge badge-progress">素材完整 90%</span>
+        </div>
+        <div class="chapter-content">
+          ISO 14067 服務類三階段（原料取得 / 服務 / 廢棄處理）× 三維度（環境 / 社會 / 經濟）= 9 格主表。<br>
+          <strong>視覺主軸</strong>：已產出 SVG / PNG / PDF 流程圖檔。<br>
+          <strong>素材來源</strong>：第三次顧問會議 50 張便利貼（已分流：三重效益的留下、Outcome/Impact 的移到第 5/6 章）。
+        </div>
+        <div class="chapter-tags">
+          <span class="tag hot">流程圖已完成</span>
+          <span class="tag">便利貼已整理</span>
+          <span class="tag">9 格主表已收斂</span>
+        </div>
+        <div class="chapter-meta" style="margin-top: 10px;">
+          <span>📄 預估 6-8 頁</span>
+          <span>👤 顧問可獨力寫</span>
+          <span>⏱️ 下一個動筆章節</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 04</div>
+            <div class="chapter-title">頑啤的治理框架（六大治理模組）</div>
+          </div>
+          <span class="badge badge-progress">素材完整 95%</span>
+        </div>
+        <div class="chapter-content">
+          重點章節最厚。六大模組：① 前期溝通 ② 合約／報價條款 ③ 拍攝執行 ④ 廢棄物 ⑤ 器材保養 ⑥ 跨組溝通。每模組三段式：SOP × 客戶原話案例 × 量化效益。<br>
+          <strong>暫不提公開授權</strong>，留待綠色影視協會成立後說明。
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 8-10 頁</span>
+          <span>👤 顧問可獨力寫</span>
+          <span>⚠️ 需確認哪些 SOP 對外可揭露</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 05</div>
+            <div class="chapter-title">三大基礎設施布局：頑啤的 10 年路線圖</div>
+          </div>
+          <span class="badge badge-pending">素材完整 60%</span>
+        </div>
+        <div class="chapter-content">
+          B 線主軸的「商品章節」。三大路線：<br>
+          ① CarbonLens 影視碳管理工具（v0.1 → v3.0 政府認可）<br>
+          ② 綠領人才培育（種子講師體系，不依賴 CarbonLens 工具）<br>
+          ③ 產業數據庫與夥伴網絡（協會醞釀 → 籌備 → 成立 → 擴散）<br>
+          <strong>章末重要聲明</strong>：三條路線有先後順序，不是並行。
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 10-12 頁</span>
+          <span>⚠️ 需客戶補：CarbonLens v0.1 細節、種子講師目標數、協會合作意向書狀態</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 06</div>
+            <div class="chapter-title">五個 SDG 的具體承諾</div>
+          </div>
+          <span class="badge badge-pending">素材完整 70%</span>
+        </div>
+        <div class="chapter-content">
+          SDG 4.4 / 4.5 / 4.7 / 13.2 / 13.3 / 17.x。每 SDG 三層指標（產出／成果／影響力）× 三段時程（1 年／3-5 年／10 年）+ 追蹤機制說明。<br>
+          <strong>等客戶 04-16 交回 SDG 量化目標修改版</strong>。
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 8-10 頁</span>
+          <span>⚠️ 等客戶交作業</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">CHAPTER 07</div>
+            <div class="chapter-title">影響力風險與管理</div>
+          </div>
+          <span class="badge badge-progress">素材完整 60%</span>
+        </div>
+        <div class="chapter-content">
+          IMP 九類風險 → 聚焦四類：① 證據風險（追蹤系統設計）② 執行風險（CarbonLens 開發應變）③ 持久性風險（種子講師讓影響力不依賴頑啤）④ 意外影響風險（標準化是否綁架同業）。
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 3-4 頁</span>
+          <span>⚠️ 需確認客戶對「標準化是否綁架同業」的態度</span>
+        </div>
+      </div>
+
+      <div class="chapter">
+        <div class="chapter-head">
+          <div>
+            <div class="chapter-num">ENDING</div>
+            <div class="chapter-title">10 年後的影視業</div>
+          </div>
+          <span class="badge badge-progress">素材完整 80%</span>
+        </div>
+        <div class="chapter-content">
+          指數型成長的詩意展望，但要有具體畫面。回扣第 1 章三個痛點 ── 每個痛點都被解決了。最後回到品牌主張。
+        </div>
+        <div class="chapter-meta">
+          <span>📄 預估 2-3 頁</span>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>章節撰寫優先順序</h3>
+    <ol style="padding-left: 20px; color: var(--gray); margin: 12px 0;">
+      <li><strong>已完成</strong>：第 2 章 v0.1 草稿（時間軸 + 八階段 + GH 五點修正）</li>
+      <li><strong>下一個動筆</strong>：第 3 章（生命週期 9 格主表 + 流程圖已備）</li>
+      <li><strong>再下個</strong>：第 4 章治理框架（素材完整、客戶素材豐富）</li>
+      <li><strong>最後</strong>：第 1 章開場（顧問獨力寫，可放最後再寫，或最前）+ 第 7 章風險 + 結尾</li>
+      <li><strong>等客戶</strong>：第 5 章基礎設施路線圖、第 6 章 SDG 三層指標</li>
+    </ol>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 4: 已產出檔案 ============ -->
+<section class="block alt" id="files">
+  <div class="container">
+    <div class="section-num">SECTION 04</div>
+    <h2>已產出檔案總覽</h2>
+    <p class="section-lead">14 個檔案分七類組織，每個檔案附簡介與直接連結。</p>
+
+    <h3>4.1 ｜ 方法學主文件</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">📚 永續白皮書方法學（顧問內部版）</div>
+        <div class="card-meta">9 章 + 附錄｜整合 17 張資料庫卡片</div>
+        <div class="card-body">顧問內部用劇本：定位診斷、4/6/2 次顧問流程、撰寫方法、影響力衡量、目標設定、受眾設計、銷售商業模型、案例庫。已更新現行價位（精簡版 12-18 萬、完整版 20-35 萬）。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\永續白皮書方法學_顧問內部版.md" class="card-link">開啟檔案 →</a>
+      </div>
+    </div>
+
+    <h3>4.2 ｜ 客戶資料整合</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">🎙️ 頑啤三次諮詢逐字稿｜重點整理</div>
+        <div class="card-meta">三次會議全程整合 + 演進地圖</div>
+        <div class="card-body">每次會議的核心命題、客戶原話、顧問判斷、關鍵衝突、回家作業。三次演進：「你們是誰」→「怎麼走」→「怎麼做、怎麼量」。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤三次諮詢逐字稿_重點整理.md" class="card-link">開啟檔案 →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">🖼️ 三張圖素材整理（白皮書版）</div>
+        <div class="card-meta">時間軸表格 + 便利貼牆 + 對應章節</div>
+        <div class="card-body">把 GH 提供的三張顧問現場圖整理成白皮書素材，含便利貼分流（生命週期 vs 事件鏈 Outcome/Impact）、9 格主表、第四次訪勘待回收清單。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\三張圖素材整理_白皮書版.md" class="card-link">開啟檔案 →</a>
+      </div>
+    </div>
+
+    <h3>4.3 ｜ 白皮書架構與決策文件</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">🏗️ 頑啤白皮書整本架構（B 線重心版 v0.1）</div>
+        <div class="card-meta">7 章 + 附錄｜含素材狀態總表</div>
+        <div class="card-body">完整章節地圖、每章主旨、素材完整度、撰寫優先順序。修正了另一個 AI 提的三個結構問題 + 雙線定位風險。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤白皮書整本架構_B線重心版_v0.1.md" class="card-link">開啟檔案 →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">⚠️ ISO 14067 服務類三階段｜修正說明</div>
+        <div class="card-meta">方法論修正紀錄</div>
+        <div class="card-body">從商品五階段改成服務類三階段的依據、影響、需要修改的檔案清單。最重要：「使用階段」素材分流到事件鏈而非丟掉。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\ISO14067服務類三階段_修正說明.md" class="card-link">開啟檔案 →</a>
+      </div>
+    </div>
+
+    <h3>4.4 ｜ 生命週期專題</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">♻️ 生命週期專題整理</div>
+        <div class="card-meta">資料庫 5 張卡片 + Notion 4 頁面 + 上傳檔案</div>
+        <div class="card-body">三種生命週期框架對照（八階段 LCA / ISO 20121 活動生命週期 / 服務流程碳足跡）+ 大古鑄鐵與 ModuLab 範例對照 + 頑啤實際內容 + 寫作陷阱。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\生命週期專題整理.md" class="card-link">開啟檔案 →</a>
+      </div>
+    </div>
+
+    <h3>4.5 ｜ 視覺化檔案</h3>
+    <div class="card-grid cols-3">
+      <div class="card">
+        <div class="card-title">🎨 流程圖｜HTML</div>
+        <div class="card-body" style="font-size: 13px;">含設計說明、範例對照表、給設計師備註。瀏覽器可開、設計師交接用。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤生命週期流程圖.html" class="card-link">開啟 HTML →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">🎨 流程圖｜SVG</div>
+        <div class="card-body" style="font-size: 13px;">向量檔，可在 Illustrator/Figma/Inkscape 編輯。<strong>給齊禾設計用</strong>。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤生命週期流程圖.svg" class="card-link">開啟 SVG →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">🎨 流程圖｜PDF</div>
+        <div class="card-body" style="font-size: 13px;">列印／附在白皮書文件用。A3 橫向最佳。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤生命週期流程圖.pdf" class="card-link">開啟 PDF →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">🎨 流程圖｜PNG（2400px）</div>
+        <div class="card-body" style="font-size: 13px;">貼簡報、Word、社群、Email 用。標準解析度。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤生命週期流程圖.png" class="card-link">開啟 PNG →</a>
+      </div>
+      <div class="card">
+        <div class="card-title">🎨 流程圖｜PNG 高解析（4000px）</div>
+        <div class="card-body" style="font-size: 13px;">大圖印刷／投影機放大用。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\頑啤生命週期流程圖_高解析.png" class="card-link">開啟高解析 →</a>
+      </div>
+    </div>
+
+    <h3>4.6 ｜ 標準與 PCR 盤點</h3>
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">📋 影片拍攝 PCR 盤點（國內外現況）</div>
+        <div class="card-meta">台灣 4 份服務類 PCR + 國際 3 大工具 + 5 個標準</div>
+        <div class="card-body">CFP-PCR 25-014/25-015、Albert（BAFTA）、Carbon'Clap（Ecoprod）、PEAR（SPA）、BS 8909、ISO 20121。Dentsu 全球第一張電視廣告投放證書。CarbonLens 開發對接建議。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\影片拍攝PCR盤點_國內外現況.md" class="card-link">開啟檔案 →</a>
+      </div>
+    </div>
+
+    <h3>4.7 ｜ 章節草稿</h3>
+    <div class="card-grid cols-2">
+      <div class="card" style="border-color: var(--orange);">
+        <div class="card-title">✍️ 白皮書第 2 章 v0.1 草稿</div>
+        <div class="card-meta">「從技術工作者到產業方法建立者：頑啤影像的六年轉型」</div>
+        <div class="card-body">含八階段詳細展開、客戶原話引言、章節標題、章末錨定、設計者備註、顧問內部備註。GH 五點修正全部落實。</div>
+        <a href="computer://D:\頑啤影視永續白皮書\白皮書第2章_v0.1草稿.md" class="card-link">開啟草稿 →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 5: 待討論問題 ============ -->
+<section class="block" id="questions">
+  <div class="container">
+    <div class="section-num">SECTION 05</div>
+    <h2>待討論的問題</h2>
+    <p class="section-lead">分三層：① 客戶第四次訪勘要回收的事項、② 策略性決策待定、③ 章節內容待定。</p>
+
+    <h3>5.1 ｜ 客戶第四次訪勘要回收（高優先）</h3>
+
+    <div class="question-item urgent">
+      <div class="question-q">Q1. 頑啤影像成立年份是 2021 年底嗎？</div>
+      <div class="question-context">時間軸表格紅字標註待確認。第 2 章草稿目前以 2021 年底為基準。</div>
+    </div>
+
+    <div class="question-item urgent">
+      <div class="question-q">Q2. 第一個有意識接觸的 ESG 案是「工研院太陽能板回收技術」嗎？是否有 QR Code 或連結可以附在白皮書？</div>
+      <div class="question-context">逐字稿提到此案，但需確認可否公開引用、是否有作品連結。</div>
+    </div>
+
+    <div class="question-item urgent">
+      <div class="question-q">Q3.「失去第一個 ESG 客戶」要不要寫進白皮書當成長故事？</div>
+      <div class="question-context">第 2 章草稿目前沒寫，因為怕成長故事被淡化。但這是頑啤誠實面的素材。</div>
+    </div>
+
+    <div class="question-item urgent">
+      <div class="question-q">Q4.「No ESG, No Business」這句話可以公開引用嗎？</div>
+      <div class="question-context">第 2 章草稿建議放進去當「品牌成熟過程的真實」，但這句話誠實但商業，需小杰／燕仔同意。</div>
+    </div>
+
+    <div class="question-item urgent">
+      <div class="question-q">Q5. SDG 量化目標修改版（04-16 截止的功課）是否已交回？</div>
+      <div class="question-context">這是第 5 章基礎設施路線圖、第 6 章 SDG 三層指標的核心素材，沒有這份就無法動筆。</div>
+    </div>
+
+    <h3>5.2 ｜ 策略性決策待定</h3>
+
+    <div class="question-item strategic">
+      <div class="question-q">Q6. CarbonLens v0.1 對外承諾的尺度</div>
+      <div class="question-context">目前白皮書草稿寫「v0.1 = 試算表＋內部測試 10 個專案」── 但客戶可能想寫「APP 已上線」。需在「實話有可信度」與「對外形象不能太弱」間取得平衡。</div>
+    </div>
+
+    <div class="question-item strategic">
+      <div class="question-q">Q7. 治理章節的 SOP 細節揭露程度</div>
+      <div class="question-context">六大治理模組要寫多細？太細 = 流程被複製、太粗 = 沒說服力。建議：流程框架公開、量化數據公開、具體話術／合約條款留內部。</div>
+    </div>
+
+    <div class="question-item strategic">
+      <div class="question-q">Q8. 「綠色影視協會」這個品牌名字要不要正式提出？</div>
+      <div class="question-context">第 5 章路線圖三的核心承諾。明說「2031 年成立」=&gt; 五年後若沒成立會被檢視。建議用「行業共識協作平台（暫稱綠色影視協會）」軟化承諾。</div>
+    </div>
+
+    <div class="question-item strategic">
+      <div class="question-q">Q9. ISO 20121 / 申請新訂 CFP-PCR 的時程要不要寫進白皮書？</div>
+      <div class="question-context">這兩項是頑啤未來最有差異化的後續行動，但「申請新訂 PCR」需要學術機構合作（25-015 是國立體育大學擬定）。要寫成「我們會做」還是「我們希望推動」？</div>
+    </div>
+
+    <h3>5.3 ｜ 章節內容待定</h3>
+
+    <div class="question-item">
+      <div class="question-q">Q10. 第 1 章三大產業痛點的順序與案例</div>
+      <div class="question-context">「缺 ESG 系數可參照」「客戶要求揭露時沒文件」「技藝斷層、產業形象低落」── 哪個放第一？哪個搭配最有畫面感的案例？</div>
+    </div>
+
+    <div class="question-item">
+      <div class="question-q">Q11. 第 3 章「使用階段」素材分流的呈現方式</div>
+      <div class="question-context">PRP 院長故事、廠商驕傲點、政府計畫書這些素材移到第 5/6 章影響力章節後，第 3 章生命週期表會不會看起來太單薄？需確認 9 格主表夠不夠飽滿。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="question-q">Q12. 第 4 章六大治理模組 ── 是否要全部保留？</div>
+      <div class="question-context">六模組：前期溝通 / 合約報價 / 拍攝執行 / 廢棄物 / 器材保養 / 跨組溝通。會不會太多？建議至少前四模組重點寫，後兩模組可併入或附錄處理。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="question-q">Q13. 第 7 章「標準化是否綁架同業」這個張力 ── 要不要寫？</div>
+      <div class="question-context">這是 B 線「規則建立者」必須面對的反問。寫進去 = 顯得有自我反思、增加可信度；不寫 = 避免引起同業質疑。建議寫，但用「我們的承諾」收尾。</div>
+    </div>
+
+    <div class="question-item">
+      <div class="question-q">Q14. 結尾「10 年後場景」用什麼形式？</div>
+      <div class="question-context">三種選擇：① 詩意敘事（一段散文）② 第一人稱劇組情境（虛構某劇組 2036 年的一天）③ 條列式願景（每點呼應第 1 章痛點）。建議 ②，最有頑啤的影像感。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 6: 下一步行動 ============ -->
+<section class="block alt" id="actions">
+  <div class="container">
+    <div class="section-num">SECTION 06</div>
+    <h2>下一步行動清單</h2>
+    <p class="section-lead">分三類：① 立即可做（不等客戶）② 等客戶確認 ③ 第四次訪勘前要做</p>
+
+    <div class="action-section">
+      <h3 style="margin-top: 0;">🟢 立即可做（顧問獨力可完成）</h3>
+      <ul class="action-list">
+        <li>把流程圖 SVG 給齊禾設計，請他們開始做正式視覺版</li>
+        <li>動筆寫第 3 章 v0.1 草稿（拍攝服務生命週期 ── 9 格主表 + 流程圖整合）</li>
+        <li>動筆寫第 4 章 v0.1 草稿（六大治理模組 ── 第三次逐字稿素材豐富）</li>
+        <li>動筆寫第 1 章 v0.1 草稿（影視業三大痛點 ── 顧問可獨力寫）</li>
+        <li>動筆寫第 7 章影響力風險管理草稿（IMP 九類風險聚焦四類）</li>
+      </ul>
+    </div>
+
+    <div class="action-section">
+      <h3 style="margin-top: 0;">🟡 等客戶確認後才能做</h3>
+      <ul class="action-list">
+        <li>等客戶 04-16 SDG 量化目標修改版 → 開始寫第 5 章三大基礎設施路線圖</li>
+        <li>等客戶 04-16 SDG 量化目標修改版 → 開始寫第 6 章 SDG 三層指標承諾</li>
+        <li>等客戶確認第 2 章引言原話可否使用 → 第 2 章定稿</li>
+        <li>等客戶決定品牌主張用哪一句 → 確認封面副標、海報用語</li>
+        <li>等客戶決定「No ESG, No Business」這句要不要寫進去 → 第 2 章定稿</li>
+      </ul>
+    </div>
+
+    <div class="action-section">
+      <h3 style="margin-top: 0;">🔴 第四次訪勘前要準備</h3>
+      <ul class="action-list">
+        <li>把已寫好的章節（第 1-4 章 + 第 7 章）整合成 v0.5 完整草稿</li>
+        <li>列出待回收的 14 個問題清單，作為訪勘議程</li>
+        <li>準備 SVG 流程圖印製版，現場跟客戶逐項確認三階段內容</li>
+        <li>準備時間軸視覺草稿，讓客戶現場確認八階段細節</li>
+        <li>列出「立刻可採訪」的人員：可以採訪到 PRP 院長嗎？廠商願意具名嗎？</li>
+      </ul>
+    </div>
+
+    <h3>建議執行時程</h3>
+    <table>
+      <thead><tr><th>週</th><th>主要工作</th><th>產出</th></tr></thead>
+      <tbody>
+        <tr><td>本週（4/26-5/2）</td><td>第 3 章 + 第 1 章草稿；齊禾設計接手流程圖</td><td>2 份 v0.1 草稿</td></tr>
+        <tr><td>第 2 週（5/3-5/9）</td><td>第 4 章治理框架草稿；等客戶 SDG 修改版</td><td>第 4 章 v0.1</td></tr>
+        <tr><td>第 3 週（5/10-5/16）</td><td>客戶 SDG 修改版收回 → 第 5、6 章草稿</td><td>第 5/6 章 v0.1</td></tr>
+        <tr><td>第 4 週（5/17-5/23）</td><td>第 7 章 + 結尾 + 整合 v0.5 完整草稿</td><td>v0.5 完整版</td></tr>
+        <tr><td>第 5 週（5/24-5/30）</td><td>第四次顧問訪勘 → 客戶逐章過稿</td><td>v0.7 客戶確認版</td></tr>
+        <tr><td>第 6 週（5/31-6/6）</td><td>修訂 → 送齊禾設計做版面</td><td>v0.9 送設計</td></tr>
+        <tr><td>第 7-8 週（6/7-6/20）</td><td>設計版 → 客戶最終確認 → 印製</td><td>v1.0 正式版</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</section>
+
+<!-- ============ SECTION 7: 知識庫附錄 ============ -->
+<section class="block" id="knowledge">
+  <div class="container">
+    <div class="section-num">SECTION 07</div>
+    <h2>知識庫附錄</h2>
+    <p class="section-lead">本次討論累積的可複用知識：客戶原話金句、對標案例、相關標準速查、跟其他客戶共用的方法論。</p>
+
+    <h3>7.1 ｜ 頑啤客戶原話金句庫（可寫進白皮書）</h3>
+
+    <table class="compact">
+      <thead><tr><th style="width:50%">原話</th><th style="width:25%">出處</th><th>建議用法</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>「我們魂還是想做藝術啦，到現在還是。」</td>
+          <td>第一次會議 / 小杰</td>
+          <td>第 2 章開場、整本情緒底色</td>
+        </tr>
+        <tr>
+          <td>「我做 ESG 的影片，不是拍 ESG 影片。」</td>
+          <td>第二次會議 / 燕仔</td>
+          <td>封面副標、第 4 章開場、章末錨定</td>
+        </tr>
+        <tr>
+          <td>「我們的產業越來越糟糕，越來越爛，越來越不被尊重。」</td>
+          <td>第一次會議 / 小杰</td>
+          <td>第 1 章三大痛點之一</td>
+        </tr>
+        <tr>
+          <td>「我們不像制造業或半導體業，他們該有的這些系數該有的都有。我們該沒有的都沒有。」</td>
+          <td>第一次會議 / 小杰</td>
+          <td>第 1 章開場痛點一</td>
+        </tr>
+        <tr>
+          <td>「No ESG, No Business」</td>
+          <td>第二次會議 / 小杰</td>
+          <td>第 2 章 ESG 探索期、第 7 章商業承諾（待客戶同意）</td>
+        </tr>
+        <tr>
+          <td>「我們重視品牌而非價格 ── 希望別人是因為品牌找我們，不是因為便宜。」</td>
+          <td>第二次會議 / 小杰</td>
+          <td>第 2 章創立頑啤階段</td>
+        </tr>
+        <tr>
+          <td>「我看到一個導演收工的時候，蹲著用腳把地上每一個東西整理齊。那個畫面到現在還是對我有影響。」</td>
+          <td>第三次會議 / 小君</td>
+          <td>第 4 章治理框架開場（待客戶授權）</td>
+        </tr>
+        <tr>
+          <td>「給我兩天的預算我就兩天，沒預算我就一天拍掉 ── 我控制狂，會精準到鏡頭分鐘。」</td>
+          <td>第三次會議 / 小杰</td>
+          <td>第 4 章拍攝執行治理</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 ｜ 對標案例速查</h3>
+
+    <table class="compact">
+      <thead><tr><th>案例</th><th>類型</th><th>對頑啤的啟發</th></tr></thead>
+      <tbody>
+        <tr><td><strong>大古鑄鐵</strong></td><td>製造業 LCA + 慢生活</td><td>「年均碳排」論述（鑄鐵 1/6 不鏽鋼）；136 件回娘家 = 0.55 噸 CO₂e；白皮書後募 300 萬天使投資</td></tr>
+        <tr><td><strong>ModuLab 海廢手錶</strong></td><td>循環設計 LCA</td><td>把「使用階段」轉化為「教育體驗」與「情感連結」── 頑啤可借鏡 Outcome/Impact 邏輯</td></tr>
+        <tr><td><strong>勤億蛋品科技</strong></td><td>產品品牌型 16 頁範本</td><td>白皮書 SDG 章節「每 SDG 兩個子主題卡片」格式；配色與版面架構</td></tr>
+        <tr><td><strong>Dentsu 電通</strong></td><td>全球首張電視廣告投放碳足跡證書</td><td>證明「影視類 ISO 14067」可走通；頑啤做上游（製作端）跟電通互補</td></tr>
+        <tr><td><strong>BAFTA Albert（英）</strong></td><td>影視碳計算工具</td><td>CarbonLens 對接其問卷邏輯與 DEFRA 排放係數</td></tr>
+        <tr><td><strong>Carbon'Clap（法）</strong></td><td>CNC 補助案強制提交</td><td>頑啤可倡議文化部／文策院補助案綁定碳足跡</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.3 ｜ 相關標準速查</h3>
+
+    <table class="compact">
+      <thead><tr><th>標準</th><th>性質</th><th>對頑啤的角色</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ISO 14067:2018</strong></td><td>產品碳足跡量化</td><td>頑啤生命週期計算的核心依據（含服務類三階段）</td></tr>
+        <tr><td><strong>ISO 20121:2012</strong></td><td>活動永續管理系統</td><td>頑啤現有 SOP 已接近此標準；後續服務商機（不主動推）</td></tr>
+        <tr><td><strong>BS 8909:2011</strong></td><td>影視業永續管理系統規範</td><td>全球唯一影視業專屬管理系統；頑啤白皮書可引用顯示國際對接</td></tr>
+        <tr><td><strong>CFP-PCR 25-014</strong></td><td>線上多媒體服務（台灣）</td><td>影片在客戶端被觀看時的串流碳排計算依據</td></tr>
+        <tr><td><strong>CFP-PCR 25-015</strong></td><td>場館服務（台灣）</td><td>拍攝場地租賃時可參考，也是頑啤未來申請新訂 PCR 的最佳範本</td></tr>
+        <tr><td><strong>GHG Protocol</strong></td><td>溫室氣體盤查與報告</td><td>PEAR（美）採用此方法論；國際可比的計算基礎</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.4 ｜ 跟其他客戶共用的方法論（記憶系統）</h3>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-title">💰 永續白皮書現行價位（2026 更新）</div>
+        <div class="card-body">精簡版 NT$120-180k｜完整版 NT$200-350k｜NPO 版 NT$80k 起。已存入記憶系統，覆蓋資料庫卡片較舊數字。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">📐 ISO 14067 服務類三階段</div>
+        <div class="card-body">所有服務類客戶（顧問業、影像業、活動業、教育業）都適用此框架。原料取得 → 服務 → 廢棄處理。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔄 事件鏈五層</div>
+        <div class="card-body">投入 → 活動 → 產出 → 成果 → 影響力。「使用階段」素材分流到 Outcome/Impact 是可複用方法。</div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 SDG 三層指標</div>
+        <div class="card-body">每 SDG 都要有產出 / 成果 / 影響力三層 + 1/3-5/10 年三段時程 + 追蹤機制說明。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p><strong>共好玟化組織發展顧問有限公司</strong> GUNG HO CULTURE × 頑啤影像 ONE BEER SHOT</p>
+  <p>專案進度整合報告 v1.0｜2026-04-26｜本文件每兩週更新一次</p>
+  <p style="margin-top: 16px; font-size: 11px; opacity: 0.6;">本報告為顧問內部工作文件，未經授權請勿外流。所有客戶原話引用需經客戶確認後方可寫進白皮書正式版。</p>
+</footer>
+
+</body>
+</html>
